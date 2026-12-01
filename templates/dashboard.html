@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Dashboard</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Welcome, {{ session['username'] }}</h3>
+        <a href="/logout" class="btn btn-outline-danger btn-sm">Logout</a>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    
+    <div class="card p-4 mb-4 shadow-sm">
+        <h5>Book an Appointment</h5>
+        <form method="POST" class="row g-3">
+            <div class="col-md-4">
+                <select name="doctor" class="form-select" required>
+                    <option value="Dr. Ahmed (Cardiology)">Dr. Ahmed (Cardiology)</option>
+                    <option value="Dr. Sara (Dermatology)">Dr. Sara (Dermatology)</option>
+                    <option value="Dr. Omar (Dentistry)">Dr. Omar (Dentistry)</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <input type="date" name="date" class="form-control" required>
+            </div>
+            <div class="col-md-3">
+                <select name="time" class="form-select" required>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="11:00 AM">11:00 AM</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="01:00 PM">01:00 PM</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Book</button>
+            </div>
+        </form>
+    </div>
+
+    <h5>My Appointments</h5>
+    <table class="table table-bordered">
+        <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+            {% for app in appointments %}
+            <tr>
+                <td>{{ app[2] }}</td><td>{{ app[3] }}</td><td>{{ app[4] }}</td>
+                <td><span class="badge bg-info">{{ app[5] }}</span></td>
+                <td>
+                    {% if app[5] != 'Canceled' %}
+                    <a href="/cancel/{{ app[0] }}" class="btn btn-danger btn-sm">Cancel</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
